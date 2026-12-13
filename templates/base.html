@@ -1,0 +1,65 @@
+{% from 'components.html' import brand, icon %}
+<!doctype html>
+<html lang="{{ lang }}" dir="{{ 'rtl' if lang == 'ar' else 'ltr' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7faf6">
+  <meta name="description" content="DeepHarvest — educational crop recommendations for the West Bank.">
+  <title>{% block title %}DeepHarvest{% endblock %}</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='fonts/fonts.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</head>
+<body>
+  {% set navigation = [
+    ('home', 'home', t('Home', 'الرئيسية')),
+    ('finder', 'crop_finder', t('Crop Recommendation', 'اختيار المحصول')),
+    ('dashboard', 'dashboard', t('Model Dashboard', 'لوحة النماذج')),
+    ('about', 'about', t('About', 'عنّا'))
+  ] %}
+  {% macro nav_links() %}
+    {% for key, endpoint, label in navigation %}
+      <a href="{{ link(endpoint) }}" {% if page == key %}aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  {% endmacro %}
+  <a class="skip-link" href="#main">{{ t('Skip to content', 'انتقل إلى المحتوى') }}</a>
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="brand-link" href="{{ link('home') }}">{{ brand() }}</a>
+      <nav class="nav-links desktop-nav" aria-label="{{ t('Main navigation', 'التنقل الرئيسي') }}">{{ nav_links() }}</nav>
+      <div class="nav-actions">
+        {% set other_lang = 'en' if lang == 'ar' else 'ar' %}
+        <a class="language" href="{{ url_for(request.endpoint, lang=other_lang) }}" data-language-switch aria-label="{{ t('Switch to Arabic', 'التبديل إلى الإنجليزية') }}">
+          {{ icon('globe', 16) }} <span lang="{{ other_lang }}">{{ 'EN' if lang == 'ar' else 'عربي' }}</span>
+        </a>
+        <a class="btn primary nav-cta" href="{{ link('crop_finder') }}">{{ t('Get started', 'ابدأ الآن') }} {{ icon('diagonal', 16, 'directional') }}</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav"
+                data-open-label="{{ t('Open menu', 'فتح القائمة') }}" data-close-label="{{ t('Close menu', 'إغلاق القائمة') }}"
+                aria-label="{{ t('Open menu', 'فتح القائمة') }}">
+          {{ icon('menu', 22, 'menu-open-icon') }}{{ icon('close', 22, 'menu-close-icon') }}
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" hidden aria-label="{{ t('Mobile navigation', 'التنقل على الهاتف') }}">
+      <div class="container">
+        <div class="nav-links">{{ nav_links() }}</div>
+        <a class="btn primary mobile-cta" href="{{ link('crop_finder') }}">{{ t('Get started', 'ابدأ الآن') }}</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><a class="brand-link" href="{{ link('home') }}">{{ brand() }}</a><p class="footer-tagline">{{ t('Plant smarter. Harvest better.', 'ازرع بذكاء. احصد بشكل أفضل.') }}</p></div>
+      <p class="footer-note">{{ t('Educational project · West Bank, Palestine · 2026', 'مشروع تعليمي · الضفة الغربية، فلسطين · 2026') }}<br>{{ t('Built on synthetic data, not field-validated agricultural advice.', 'مبني على بيانات اصطناعية، وليس إرشادًا زراعيًا مثبتًا ميدانيًا.') }}</p>
+      <nav class="footer-links" aria-label="{{ t('Footer links', 'روابط التذييل') }}">
+        <a href="{{ link('about') }}">{{ t('Team', 'الفريق') }}</a>
+        <a href="{{ link('dashboard') }}">{{ t('Model results', 'نتائج النماذج') }}</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

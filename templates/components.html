@@ -1,0 +1,66 @@
+{% macro icon(name, size=22, classes='') -%}
+<svg aria-hidden="true" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon {{ classes }}">
+  {%- if name == 'sprout' %}<path d="M12 22v-9M12 17C6 17 3 14 3 8c6 0 9 3 9 9Zm0-4c0-6 3-9 9-9 0 6-3 9-9 9Z"/><path d="m7 12 5 5m0-4 5-5"/>
+  {%- elif name == 'arrow' %}<path d="M4 12h15m-6-6 6 6-6 6"/>
+  {%- elif name == 'diagonal' %}<path d="M6 18 18 6M7 6h11v11"/>
+  {%- elif name == 'globe' %}<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/>
+  {%- elif name == 'menu' %}<path d="M4 6h16M4 12h16M4 18h16"/>
+  {%- elif name == 'close' %}<path d="m6 6 12 12M18 6 6 18"/>
+  {%- elif name == 'pin' %}<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>
+  {%- elif name == 'layers' %}<path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/>
+  {%- elif name == 'grid' %}<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+  {%- elif name == 'scan' %}<path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4m0-8h8m-4-4v8"/>
+  {%- elif name == 'leaf' %}<path d="M20 4C10 3 4 7 4 14a6 6 0 0 0 6 6c7 0 11-6 10-16Z"/><path d="M3 21 15 9"/>
+  {%- elif name == 'bars' %}<path d="M4 3v17h17M8 16v-3m5 3V9m5 7V5"/>
+  {%- elif name == 'check' %}<path d="m5 12 4 4L19 6"/>
+  {%- elif name == 'info' %}<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>
+  {%- endif %}
+</svg>
+{%- endmacro %}
+
+{% macro tile(name, classes='') -%}
+<span class="tile {{ classes }}">{{ icon(name) }}</span>
+{%- endmacro %}
+
+{% macro brand() -%}
+<span class="brand" dir="ltr">{{ tile('sprout', 'tile-small') }}<span>Deep<span class="green">Harvest</span>.</span></span>
+{%- endmacro %}
+
+{% macro contours(classes='') -%}
+<svg aria-hidden="true" viewBox="0 0 410 330" fill="none" class="contours {{ classes }}">
+  <g stroke="currentColor" stroke-width="1.15">
+    {% for i in range(11) %}<path transform="translate({{ i * 13 }} {{ i * 11 }})" d="M-20 294C48 289 48 227 100 204c47-21 87 6 118-34 28-35 9-78 48-114 31-29 75-23 141-47"/>{% endfor %}
+  </g>
+</svg>
+{%- endmacro %}
+
+{% macro intro(eyebrow, title, highlight, description) -%}
+<section class="page-intro">
+  {{ contours('intro-contours') }}
+  <div class="container">
+    <span class="eyebrow badge">{{ icon('sprout', 16) }}{{ eyebrow }}</span>
+    <h1>{{ title }} <span class="green">{{ highlight }}</span></h1>
+    <p>{{ description }}</p>
+  </div>
+</section>
+{%- endmacro %}
+
+{% macro section_title(eyebrow, title, description='', centered=false) -%}
+<div class="section-title{% if centered %} centered{% endif %}">
+  <span class="eyebrow">{{ eyebrow }}</span>
+  <h2>{{ title }}</h2>
+  {% if description %}<p>{{ description }}</p>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro notice() -%}
+<div class="notice">{{ icon('info', 20) }}<div>{{ caller() }}</div></div>
+{%- endmacro %}
+
+{% macro crop_art(crop_key) -%}
+{% set index = ['Tomato', 'Cucumber', 'Potato', 'Carrot', 'Cabbage', 'Watermelon', 'Melon', 'Green_Onion', 'Garlic', 'Sweet_Pepper'].index(crop_key) %}
+<span class="crop-art" data-crop="{{ crop_key }}" aria-hidden="true">
+  <img src="{{ url_for('static', filename='images/crop-atlas.webp') }}" alt="" loading="lazy"
+       style="left:{{ -100 * (index % 5) }}%;top:{{ -100 * (index // 5) }}%">
+</span>
+{%- endmacro %}
