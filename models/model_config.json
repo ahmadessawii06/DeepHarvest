@@ -1,0 +1,28 @@
+{
+  "default_model": "SVM",
+  "selection_metric": "macro F1 (training CV)",
+  "features": [
+    "Location",
+    "Season",
+    "Soil_Type",
+    "Land_Type",
+    "Water_Access",
+    "Sunlight",
+    "Drainage",
+    "Previous_Crop",
+    "Farming_Type"
+  ],
+  "classes": [
+    "Cabbage",
+    "Carrot",
+    "Cucumber",
+    "Garlic",
+    "Green_Onion",
+    "Melon",
+    "Potato",
+    "Sweet_Pepper",
+    "Tomato",
+    "Watermelon"
+  ],
+  "clean_sha256": "d22dfa180a6eb543fd6b2a6c2a49b7151a9b7aac7fcb1be65c0f6bc21d6efd51"
+}
