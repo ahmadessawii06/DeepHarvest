@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% from 'components.html' import intro, section_title, tile, contours, notice %}
+{% block title %}{{ t('About', 'عنّا') }} | DeepHarvest{% endblock %}
+{% block content %}
+{{ intro(t('Our story', 'قصتنا'), t('Technology', 'تكنولوجيا'), t('with roots.', 'بجذور.'), t('DeepHarvest is a student machine learning project focused on the needs of West Bank farmers.', 'ديب هارفست مشروع طلابي في التعلم الآلي يركز على احتياجات المزارعين في الضفة الغربية.')) }}
+<div class="container page-body">
+  <div class="two-grid">
+    {% for glyph, label, title, description in [
+      ('leaf', t('The problem', 'المشكلة'), t('Choosing what to grow.', 'اختيار ما نزرع.'), t('Planting decisions depend on season, soil, water and other land conditions, and comparing options can be difficult.', 'تعتمد قرارات الزراعة على الموسم والتربة والمياه وظروف الأرض الأخرى، وقد تكون مقارنة الخيارات صعبة.')),
+      ('layers', t('Our approach', 'طريقتنا'), t('Simple inputs. Clear suggestions.', 'مدخلات بسيطة. اقتراحات واضحة.'), t('We compare five classification models and use the saved model to rank ten crops based on nine inputs.', 'نقارن خمسة نماذج تصنيف ونستخدم النموذج المحفوظ لترتيب عشرة محاصيل اعتمادًا على تسعة مدخلات.'))
+    ] %}
+    <article class="panel story-card"><div class="card-top">{{ tile(glyph) }}<span class="eyebrow"><bdi>0{{ loop.index }}</bdi> / {{ label }}</span></div><h2>{{ title }}</h2><p>{{ description }}</p></article>
+    {% endfor %}
+  </div>
+  <section class="team-section">
+    {{ section_title(t('03 / The team', '٠٣ / الفريق'), t('Three students. One project.', 'ثلاثة طلاب. مشروع واحد.')) }}
+    <div class="team-grid">
+      {% for letter, name, role in [
+        ('A', t('Ahmad', 'أحمد'), t('Team lead', 'قائد الفريق')),
+        ('I', t('Islam', 'إسلام'), t('Team member', 'عضو الفريق')),
+        ('B', t('Badri', 'بدري'), t('Team member', 'عضو الفريق'))
+      ] %}
+      <article class="panel team-card"><span class="avatar" aria-hidden="true">{{ letter }}</span><h3>{{ name }}</h3><p>{{ role }}</p></article>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="panel tech-section">
+    {{ contours('tech-contours') }}
+    {{ section_title(t('04 / Technologies', '٠٤ / التقنيات'), t('An open educational project.', 'مشروع تعليمي واضح.')) }}
+    <ul class="tech-list">{% for name in ['Python', 'Pandas', 'Scikit-learn', 'XGBoost', 'Flask', 'HTML / CSS / JavaScript'] %}<li dir="ltr">{{ name }}</li>{% endfor %}</ul>
+    <p>{{ t('Models are trained and evaluated in notebooks, then loaded into Flask without retraining.', 'يتم تدريب وتقييم النماذج في النوتبوكس ثم تحميلها في Flask دون إعادة التدريب.') }}</p>
+  </section>
+  <div class="about-notice">{% call notice() %}
+    <h2>{{ t('Data and limitations', 'البيانات والحدود') }}</h2>
+    <p>{{ t('All 12,506 raw records are synthetic. They are based on simplified agricultural rules, not real farmer records. The project was not validated against actual harvest outcomes. Consult a local agricultural specialist before making planting decisions.', 'سجلاتنا الخام البالغ عددها 12,506 اصطناعية بالكامل. تعتمد على قواعد زراعية مبسطة وليست سجلات حقيقية للمزارعين. لم يتم التحقق من المشروع باستخدام نتائج حصاد فعلية. استشر مختصًا زراعيًا محليًا قبل اتخاذ قرارات الزراعة.') }}</p>
+  {% endcall %}</div>
+</div>
+{% endblock %}
