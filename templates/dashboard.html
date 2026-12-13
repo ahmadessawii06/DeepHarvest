@@ -1,0 +1,197 @@
+{% extends 'base.html' %}
+{% from 'components.html' import intro, section_title, tile, icon, notice %}
+{% block title %}{{ t('Model Dashboard', 'لوحة النماذج') }} | DeepHarvest{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}
+
+{% macro pct(value) -%}
+  {{ '%.2f%%'|format(value * 100) if value is not none else '—' }}
+{%- endmacro %}
+{% macro bar(value, teal=false) -%}
+<div class="bar-line">
+  <div class="bar-track" aria-hidden="true"><i{% if teal %} class="dim"{% endif %} style="width:{{ (value or 0) * 100 }}%"></i></div>
+  <span>{{ pct(value) }}</span>
+</div>
+{%- endmacro %}
+{% macro table(label, columns) -%}
+<div class="table-wrap" dir="ltr" tabindex="0" role="region" aria-label="{{ label }}">
+  <table>
+    <thead><tr>{% for column in columns %}<th scope="col">{{ column }}</th>{% endfor %}</tr></thead>
+    <tbody>{{ caller() }}</tbody>
+  </table>
+</div>
+{%- endmacro %}
+{% macro comparison(rows, first, second, first_label, second_label) -%}
+<div class="bar-chart">
+  <div class="legend"><span><i class="dot dim"></i>{{ first_label }}</span><span><i class="dot"></i>{{ second_label }}</span></div>
+  {% for row in rows %}
+  <div class="compare-row">
+    <bdi>{{ row.model.replace('_', ' ') }}</bdi>
+    <div class="double-bars" dir="ltr">{{ bar(row.get(first), true) }}{{ bar(row.get(second)) }}</div>
+  </div>
+  {% endfor %}
+</div>
+{%- endmacro %}
+
+{% block content %}
+{{ intro(t('Crop intelligence / Experiment results', 'ذكاء المحاصيل / نتائج التجارب'), t('Machine learning', 'لوحة'), t('dashboard.', 'التعلم الآلي.'), t('Compare five classifiers and understand their performance. All results are based on synthetic data.', 'قارن نماذج التصنيف الخمسة وافهم أداءها. كل النتائج مبنية على بيانات اصطناعية.')) }}
+{% set model_label = t('Model', 'النموذج') %}
+<div class="container page-body dashboard-layout">
+  {% if metrics %}
+  {% call notice() %}{{ t('Evaluation results come from the saved experiment outputs and are based on synthetic data.', 'تأتي نتائج التقييم من ملفات التجارب المحفوظة وهي مبنية على بيانات اصطناعية.') }}{% endcall %}
+  <div class="default-strip">
+    <div>
+      <span class="eyebrow">{{ t('Default model', 'النموذج الافتراضي') }}</span>
+      <h2><bdi>{{ default.replace('_', ' ') if default else '—' }}</bdi></h2>
+      <p>{{ t('Selected by cross-validated Macro F1 on training data, before held-out testing.', 'تم اختياره حسب Macro F1 بالتحقق المتقاطع على بيانات التدريب قبل الاختبار المنفصل.') }}</p>
+    </div>
+    <a class="btn secondary" href="{{ link('crop_finder') }}">{{ t('Try the model', 'جرّب النموذج') }} {{ icon('diagonal', 16, 'directional') }}</a>
+  </div>
+  {% if selected %}
+  <div class="metric-grid">
+    {% for en, ar, key, glyph in [
+      ('Accuracy', 'دقة الاختبار', 'accuracy', 'scan'),
+      ('Macro F1', 'متوسط F1', 'f1_macro', 'bars'),
+      ('ROC AUC', 'متوسط ROC AUC', 'roc_auc_macro_ovr', 'layers'),
+      ('Top-3', 'دقة أفضل ٣', 'top3_accuracy', 'grid')
+    ] %}
+    <article class="panel metric-card">
+      {{ tile(glyph, 'tile-small') }}
+      <h2>{{ t(en, ar) }}</h2>
+      <strong><bdi>{{ pct(selected.get(key)) }}</bdi></strong>
+      <p>{{ t('Held-out synthetic test', 'اختبار اصطناعي منفصل') }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <section class="panel">
+    {% set title = t('Model performance', 'أداء النماذج') %}
+    {{ section_title(t('01 / Comparison', '٠١ / المقارنة'), title, t('Held-out test', 'اختبار منفصل')) }}
+    {% call table(title, [model_label, 'Accuracy', 'Precision (macro)', 'Recall (macro)', 'F1 (macro)', 'AUC (macro OvR)', 'Top-3']) %}
+      {% for row in metrics %}
+      <tr{% if row.model == default %} class="selected-row"{% endif %}>
+        <th scope="row">{{ row.model.replace('_', ' ') }}{% if row.model == default %}<span class="default-tag" dir="auto">{{ t('Default', 'افتراضي') }}</span>{% endif %}</th>
+        {% for key in ['accuracy', 'precision_macro', 'recall_macro', 'f1_macro', 'roc_auc_macro_ovr', 'top3_accuracy'] %}
+        <td>{{ pct(row.get(key)) }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    {% endcall %}
+    {{ comparison(metrics, 'accuracy', 'top3_accuracy', 'Accuracy', 'Top-3') }}
+  </section>
+  {% else %}
+  {% call notice() %}{{ t('Evaluation files are missing. Run notebooks 04 and 05 from the current dataset version, then refresh this page.', 'ملفات التقييم غير موجودة. شغّل النوتبوكس 04 و05 من نسخة البيانات الحالية ثم حدّث الصفحة.') }}{% endcall %}
+  {% endif %}
+
+  {% if tuned %}
+  <section class="panel">
+    {% set title = t('Before and after tuning', 'قبل وبعد التحسين') %}
+    {{ section_title(t('02 / Cross-validation', '٠٢ / التحقق المتقاطع'), title, t('Five training folds · mean and standard deviation · parameters selected by Macro F1.', 'خمس طيّات تدريب · المتوسط والانحراف المعياري · اختيار المعاملات حسب Macro F1.')) }}
+    {% call table(title, [model_label, 'Baseline accuracy ± SD', 'Baseline F1 ± SD', 'Tuned F1 ± SD', 'Tuned accuracy ± SD', 'Test F1', t('Best parameters', 'أفضل المعاملات')]) %}
+      {% for row in tuned %}
+      {% set old = baseline|selectattr('model', 'equalto', row.model)|first|default({}) %}
+      {% set test = metrics|selectattr('model', 'equalto', row.model)|first|default({}) %}
+      <tr>
+        <th scope="row">{{ row.model.replace('_', ' ') }}</th>
+        <td>{{ pct(old.get('accuracy_mean')) }} ± {{ pct(old.get('accuracy_std')) }}</td>
+        <td>{{ pct(old.get('f1_mean')) }} ± {{ pct(old.get('f1_std')) }}</td>
+        <td>{{ pct(row.f1_mean) }} ± {{ pct(row.f1_std) }}</td>
+        <td>{{ pct(row.accuracy_mean) }} ± {{ pct(row.accuracy_std) }}</td>
+        <td>{{ pct(test.get('f1_macro')) }}</td>
+        <td><code class="params">{{ row.best_params }}</code></td>
+      </tr>
+      {% endfor %}
+    {% endcall %}
+  </section>
+  {% endif %}
+
+  <section class="panel">
+    {% set title = t('Top-3 accuracy before and after tuning', 'دقة أفضل ثلاثة قبل وبعد التحسين') %}
+    {{ section_title(t('02B / Top-3 training CV', 'التحقق المتقاطع لأفضل ثلاثة'), title, t('Five training folds · same split and existing tuned parameters · SVM probabilities enabled for both comparisons. Changes are in percentage points. Model selection still uses macro F1.', 'خمس طيات تدريب · نفس التقسيم والمعاملات المحسّنة الحالية · احتمالات SVM مفعّلة في الحالتين. التغير بالنقاط المئوية. اختيار النموذج يبقى حسب Macro F1.')) }}
+    {% if top3_cv %}
+    {% call table(title, [model_label, 'Baseline Top-3 ± SD', 'Tuned Top-3 ± SD', t('Change (pp)', 'التغير (نقطة مئوية)')]) %}
+      {% for row in top3_cv %}
+      <tr>
+        <th scope="row">{{ row.model.replace('_', ' ') }}</th>
+        <td>{{ pct(row.baseline_top3_mean) }} ± {{ pct(row.baseline_top3_std) }}</td>
+        <td>{{ pct(row.tuned_top3_mean) }} ± {{ pct(row.tuned_top3_std) }}</td>
+        <td>{{ '%+.2f'|format(row.top3_change * 100) }}</td>
+      </tr>
+      {% endfor %}
+    {% endcall %}
+    {{ comparison(top3_cv, 'baseline_top3_mean', 'tuned_top3_mean', t('Baseline', 'قبل التحسين'), t('Tuned', 'بعد التحسين')) }}
+    {% else %}
+    {% call notice() %}{{ t('Run python notebooks/top3_cv.py in the project environment to generate this comparison, then refresh the page.', 'شغّل python notebooks/top3_cv.py في بيئة المشروع لحساب المقارنة، ثم حدّث الصفحة.') }}{% endcall %}
+    {% endif %}
+  </section>
+
+  {% if matrices %}
+  <section class="panel">
+    {% set title = t('Confusion matrix', 'مصفوفة الالتباس') %}
+    <div class="chart-header">
+      {{ section_title(t('03 / Classification errors', '٠٣ / أخطاء التصنيف'), title, t('Rows = actual crop, columns = predicted crop. The diagonal shows correct predictions.', 'الصفوف = المحصول الفعلي، الأعمدة = المحصول المتوقع. القطر يمثل التوقعات الصحيحة.')) }}
+      <label class="control-label">{{ model_label }}
+        <select dir="ltr" id="matrix-model">
+          {% for name in matrices %}<option value="{{ name }}" {% if name == default %}selected{% endif %}>{{ name.replace('_', ' ') }}</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+    <div class="table-wrap" dir="ltr" id="matrix" tabindex="0" role="region" aria-label="{{ title }}" aria-live="polite"></div>
+  </section>
+  {% endif %}
+
+  {% if curves %}
+  <section class="panel">
+    {% set title = t('ROC curves', 'منحنيات ROC') %}
+    {% set curve_models = curves|rejectattr('curve', 'equalto', 'micro')|map(attribute='model')|unique|list %}
+    <div class="chart-header">
+      {{ section_title(t('04 / ROC', '٠٤ / ROC'), title, t('True positive rate against false positive rate. The table above shows Macro OvR AUC, a different average.', 'معدل الإيجابيات الصحيحة مقابل الخاطئة. الجدول أعلاه يعرض Macro OvR AUC، وهو متوسط مختلف.')) }}
+      <label class="control-label">{{ t('View', 'العرض') }}
+        <select id="roc-mode">
+          <option value="micro">{{ t('All models · Micro average', 'كل النماذج · متوسط Micro') }}</option>
+          {% if default in curve_models %}<option value="crop">{{ t('Default model · Per crop', 'النموذج الافتراضي · لكل محصول') }}</option>{% endif %}
+          {% for name in curve_models if name != default %}<option value="{{ name }}">{{ name.replace('_', ' ') }}</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+    <div id="roc-chart" class="roc-chart" role="img" aria-label="{{ title }}"></div>
+    <div id="roc-legend" class="legend roc-legend"></div>
+  </section>
+  {% endif %}
+
+  {% if importance %}
+  <section class="panel">
+    {{ section_title(t('05 / Interpretation', '٠٥ / التفسير'), t('Feature importance', 'أهمية الخصائص'), t('Permutation importance: drop in Macro F1 when the feature is shuffled. Negative values are possible.', 'أهمية التبديل: الانخفاض في Macro F1 عند خلط قيم الخاصية. قد تظهر قيم سالبة.')) }}
+    {% set maxval = namespace(v=0.00001) %}
+    {% for row in importance %}{% if row.importance_mean|abs > maxval.v %}{% set maxval.v = row.importance_mean|abs %}{% endif %}{% endfor %}
+    <div class="importance-chart" dir="ltr">
+      {% for row in importance %}
+      <div class="importance-row">
+        <span>{{ row.feature.replace('_', ' ') }}</span>
+        <div class="bar-track" aria-hidden="true"><i class="{{ 'negative' if row.importance_mean < 0 else '' }}" style="width:{{ row.importance_mean|abs / maxval.v * 100 }}%"></i></div>
+        <span>{{ '%.4f'|format(row.importance_mean) }} ± {{ '%.4f'|format(row.importance_std) }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if report %}
+  {% set title = t('Classification report — Default model', 'تقرير التصنيف — النموذج الافتراضي') %}
+  <details class="panel report">
+    <summary>{{ title }}</summary>
+    {% call table(title, [t('Crop / average', 'المحصول / المتوسط'), 'Precision', 'Recall', 'F1', 'Support']) %}
+      {% for row in report %}
+      <tr>
+        <th scope="row">{{ row.get('Unnamed: 0', '—') }}</th>
+        {% for key in ['precision', 'recall', 'f1-score', 'support'] %}
+        <td>{{ '%.3f'|format(row.get(key)) if row.get(key) is not none else '—' }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    {% endcall %}
+  </details>
+  {% endif %}
+  {% call notice() %}{{ t('Top-3 accuracy measures whether the synthetic label is among the three predictions. It does not measure real crop suitability or field success.', 'مقياس دقة أفضل ثلاثة يقيس وجود التسمية الاصطناعية ضمن التوقعات الثلاثة، ولا يقيس ملاءمة المحصول فعليًا أو نجاحه ميدانيًا.') }}{% endcall %}
+</div>
+<script type="application/json" id="dashboard-data">{{ {'matrices': matrices, 'curves': curves, 'default': default}|tojson }}</script>
+{% endblock %}
