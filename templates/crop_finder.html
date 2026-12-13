@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% from 'components.html' import intro, icon, notice, crop_art %}
+{% block title %}{{ t('Crop Recommendation', 'اختيار المحصول') }} | DeepHarvest{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='js/crop_finder.js') }}"></script>{% endblock %}
+{% block content %}
+{{ intro(t('The DeepHarvest journey', 'رحلة ديب هارفست'), t('Discover', 'اكتشف'), t('your next crop.', 'محصولك القادم.'), t('Tell us a little about your land and we’ll suggest three crops based on the saved model.', 'خبرنا شوي عن أرضك، ورح نقترح عليك ثلاثة محاصيل بناءً على النموذج المحفوظ.')) }}
+{% set step_labels = [
+  t('Location and Season', 'الموقع والموسم'),
+  t('Land Characteristics', 'خصائص الأرض'),
+  t('Farming Conditions', 'ظروف الزراعة')
+] %}
+{% set question_labels = {
+  'Location': t('Where is your land located?', questions['Location'][1]),
+  'Soil_Type': t('What type of soil is on your land?', questions['Soil_Type'][1]),
+  'Land_Type': t('What is your land like?', questions['Land_Type'][1]),
+  'Sunlight': t('About how many hours of sunlight does your land get each day?', questions['Sunlight'][1]),
+  'Drainage': t('Does water pool after you irrigate your land?', questions['Drainage'][1]),
+  'Previous_Crop': t('What was the last crop you planted?', 'شو آخر محصول زرعته بأرضك؟'),
+  'Water_Access': t('Where does your irrigation water come from, and is it available?', questions['Water_Access'][1]),
+  'Farming_Type': t('Where do you want to grow?', questions['Farming_Type'][1])
+} %}
+<section class="container page-body finder-layout">
+  <aside class="panel journey-aside">
+    <p class="journey-title">{{ t('Your journey', 'رحلتك') }}</p>
+    <ol class="journey-steps" id="step-indicators">
+      {% for en, ar, fields in steps %}
+      <li {% if loop.first %}class="current" aria-current="step"{% endif %}>
+        <span class="step-circle"><span class="step-number">{{ loop.index }}</span><span class="step-check">{{ icon('check', 17) }}<span class="sr-only">{{ t('Complete', 'مكتمل') }}</span></span></span>
+        <div><strong>{{ step_labels[loop.index0] }}</strong><small>{{ fields|length }} {{ t('questions', 'أسئلة') }}</small></div>
+      </li>
+      {% endfor %}
+    </ol>
+    <div class="aside-bottom">{{ icon('leaf', 19) }}<p>{{ t('No soil tests or external weather services needed.', 'لا تحتاج لفحوصات التربة أو خدمات الطقس الخارجية.') }}</p></div>
+  </aside>
+  <div class="panel finder-panel" id="finder-panel">
+    {% if not available %}{% call notice() %}<p role="status">{{ t('Models are not available yet. Run notebooks 02–04 to create the saved model files. You can still explore the form.', 'النماذج المحفوظة غير متوفرة حاليًا. شغّل النوتبوكس 02–04 لإنشائها. بإمكانك تجربة النموذج الآن.') }}</p>{% endcall %}{% endif %}
+    <div class="progress-head"><span>{{ t('Step', 'الخطوة') }} <bdi id="step-count">01 / 03</bdi></span><bdi id="progress-text">33%</bdi></div>
+    <div class="progress-track" role="progressbar" aria-label="{{ t('Step progress', 'تقدم الخطوات') }}" aria-valuenow="33"><span id="progress-fill" style="width:33%"></span></div>
+    <form id="crop-form" data-endpoint="{{ url_for('predict', lang=lang) }}" novalidate>
+      {% for en, ar, fields in steps %}
+      <section class="form-step" {% if not loop.first %}hidden{% endif %}>
+        <h2 tabindex="-1">{{ step_labels[loop.index0] }}</h2>
+        <p class="muted">{{ t('Choose the answers closest to your land’s conditions.', 'اختار الإجابات الأقرب لظروف أرضك.') }}</p>
+        <div class="field-list">
+          {% for feature in fields %}
+          {% set question = question_labels.get(feature, t(*questions[feature])) %}
+          {% if feature == 'Sunlight' %}
+          <div class="field">
+            <label for="sunlight">{{ question }}</label>
+            <div class="number-input"><input type="number" name="Sunlight" id="sunlight" min="0" max="24" step="any" inputmode="decimal" aria-describedby="sunlight-hint"><span aria-hidden="true">{{ t('Hours', 'ساعات') }}</span></div>
+            <small id="sunlight-hint">{{ t('An estimate is enough. Leave it blank if you don’t know.', 'التقدير بكفي. اتركها فارغة إذا ما بتعرف.') }}</small>
+          </div>
+          {% elif feature in ['Location', 'Previous_Crop'] %}
+          <div class="field">
+            <label for="{{ feature }}">{{ question }}</label>
+            <select id="{{ feature }}" name="{{ feature }}" required>
+              <option value="">{{ t('Choose from the list', 'اختار من القائمة') }}</option>
+              {% if feature == 'Location' %}
+                {% set ordered = ['Jenin','Tubas','Tulkarm','Nablus','Qalqilya','Salfit','Ramallah','Jericho','Jerusalem','Bethlehem','Hebron'] %}
+                {% for key in ordered %}
+                  {% set option = options[feature]|selectattr('0', 'equalto', key)|first %}
+                  <option value="{{ option[0] }}">{{ t(option[1]|replace('&', 'and'), option[2]) }}</option>
+                {% endfor %}
+              {% else %}
+                {% for value, english, arabic in options[feature] %}<option value="{{ value }}">{{ t(english, arabic) }}</option>{% endfor %}
+              {% endif %}
+            </select>
+          </div>
+          {% else %}
+          <fieldset class="field">
+            <legend>{{ question }}</legend>
+            <div class="option-grid options-{{ options[feature]|length }}">
+              {% for value, english, arabic in options[feature] %}
+              <label class="option"><span>{{ t({'Sloping': 'Sloped', 'Not sure': 'I don’t know'}.get(english, english), arabic) }}</span><input type="radio" name="{{ feature }}" value="{{ value }}" required></label>
+              {% endfor %}
+            </div>
+          </fieldset>
+          {% endif %}
+          {% endfor %}
+        </div>
+        {% if loop.last %}
+        <details class="advanced">
+          <summary>{{ t('Advanced: Choose a model', 'متقدم: اختار النموذج') }}</summary>
+          <label for="model">{{ t('Model', 'النموذج') }}</label>
+          <select dir="ltr" id="model" name="model" {% if not available %}disabled{% endif %}>
+            {% for name in available %}<option value="{{ name }}" {% if name == default %}selected{% endif %}>{{ name.replace('_', ' ') }}</option>{% endfor %}
+          </select>
+        </details>
+        {% endif %}
+      </section>
+      {% endfor %}
+      <p id="form-error" class="error" role="alert" hidden></p>
+      <div class="form-actions">
+        <button type="button" class="btn secondary" id="back" hidden>{{ t('Back', 'رجوع') }}</button>
+        <button type="button" class="btn primary" id="next">{{ t('Continue', 'متابعة') }} {{ icon('arrow', 18, 'directional') }}</button>
+        <button type="submit" class="btn primary" id="submit" hidden {% if not available %}disabled{% endif %}><span>{{ t('Discover my crops', 'اكتشف محاصيلي') }}</span> {{ icon('sprout', 18) }}</button>
+      </div>
+    </form>
+    <noscript>{% call notice() %}{{ t('Enable JavaScript to use Crop Recommendation.', 'فعّل JavaScript لاستخدام اختيار المحصول.') }}{% endcall %}</noscript>
+    <div id="recommendations" hidden>
+      <span class="eyebrow">{{ t('Your next harvest', 'حصادك القادم') }}</span>
+      <h2 tabindex="-1">{{ t('Top three crop recommendations.', 'أفضل ثلاثة محاصيل مقترحة.') }}</h2>
+      <p class="muted">{{ t('Model:', 'النموذج:') }} <bdi id="used-model"></bdi></p>
+      <div id="result-cards" class="result-grid"></div>
+      {% call notice() %}{{ t('Model scores are based on synthetic training data and do not represent the probability that a crop will succeed on your land.', 'درجات النموذج مبنية على بيانات تدريب اصطناعية، وليست احتمال نجاح المحصول في أرضك.') }}{% endcall %}
+      <div class="actions result-actions">
+        <button class="btn secondary" type="button" id="edit-inputs">{{ t('Edit answers', 'عدّل إجاباتك') }}</button>
+        <button class="btn primary" type="button" id="reset-form">{{ t('Start over', 'ابدأ من جديد') }}</button>
+      </div>
+    </div>
+    <template id="crop-artwork">{% for key in crops %}{{ crop_art(key) }}{% endfor %}</template>
+  </div>
+</section>
+{% endblock %}
