@@ -8,9 +8,13 @@
 ![XGBoost](https://img.shields.io/badge/XGBoost-2.1-228B22?style=for-the-badge)
 ![Languages](https://img.shields.io/badge/Language-EN%20%7C%20AR-2E8B57?style=for-the-badge)
 
-> **Grow smarter. Harvest better.** 🌿
+> **Plant smarter. Harvest better.** 🌿
 
-**DeepHarvest** is an intelligent crop recommendation system designed around Palestinian farming conditions. Powered by machine learning, it analyzes land characteristics and recommends the three highest-ranked crops through a simple, bilingual web application.
+**DeepHarvest** is an intelligent crop recommendation system designed around Palestinian farming conditions. Powered by machine learning, it analyzes land characteristics and recommends the three highest-ranked crops through a bilingual web application.
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Explore_DeepHarvest-2E8B57?style=for-the-badge&logo=render&logoColor=white)](https://deepharvest-2c98.onrender.com/)
+
+🌐 **[Try DeepHarvest](https://deepharvest-2c98.onrender.com/)**
 
 | 🗂️ Records | 🌾 Crops | 🧩 Input Features | 🧠 ML Models | 📍 Governorates | 📓 Notebooks | 🎯 Test Top-3 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -20,9 +24,9 @@
 
 ## 📊 Dataset
 
-A custom rule-based synthetic agricultural dataset designed to represent diverse farming conditions across the West Bank, Palestine. 🇵🇸
+A custom rule-based synthetic agricultural dataset designed to simulate diverse farming conditions across the West Bank, Palestine. 🇵🇸
 
-| | |
+| Attribute | Details |
 | --- | --- |
 | 📦 Dataset | DeepHarvest Dataset — V2 |
 | 🗂️ Records | 12,506 raw · 12,343 cleaned |
@@ -37,21 +41,17 @@ A custom rule-based synthetic agricultural dataset designed to represent diverse
 
 ## 🥕 Supported Crops
 
-Ten crop classes covering a variety of vegetables and seasonal crops.
-
 ![Supported Crops](docs/images/crop-gallery.jpg)
-
----
 
 ## ✨ Key Features
 
-- 🌱 Intelligent Top-3 crop recommendations.
+- 🌱 Top-3 crop recommendations.
 - 🧠 Five selectable machine learning models.
 - 📊 Interactive model evaluation dashboard.
 - 🇵🇸 Designed around West Bank farming conditions.
 - 🌐 Arabic and English support.
 - 📱 Responsive web interface.
-- ⚡ Instant predictions using saved trained models.
+- ⚡ Predictions using saved trained models.
 
 ## 🖥️ Inside DeepHarvest
 
@@ -68,46 +68,28 @@ Ten crop classes covering a variety of vegetables and seasonal crops.
 
 ## ⚙️ How It Works
 
-DeepHarvest follows a complete machine learning workflow, from raw agricultural data to interactive crop recommendations.
+### 🧠 Model Development
 
-```text
-  Raw Dataset
-       │
-       ▼
-  Exploratory Data Analysis
-       │
-       ▼
-  Data Cleaning & Preprocessing
-       │
-       ▼
-  Model Training & Hyperparameter Tuning
-       │
-       ▼
-  Model Evaluation & Selection
-       │
-       ▼
-  Saved Machine Learning Models
-       │
-       ▼
-  Flask Web Application
-       │
-       ▼
-  Top-3 Crop Recommendations
-```
+**📊 Dataset → 🔍 EDA → 🧹 Cleaning → 🧩 Preprocessing**
+
+**🧠 Training & Tuning → 📈 Evaluation → 💾 Saved Models**
+
+### 🌱 Crop Recommendation
+
+**👨‍🌾 Farmer Inputs → ⚙️ Flask API → 🧠 Saved Pipeline → 🥕 Top-3 Crops**
+
+Flask loads pre-trained pipelines to generate recommendations without retraining.
 
 ### 🔬 Training Strategy
 
 | Technique | Configuration |
 | --- | --- |
 | Train / Test Split | 70% / 30% |
-| Training Samples | 8,640 |
-| Testing Samples | 3,703 |
-| Cross-Validation | 5-Fold |
+| Training / Testing Samples | 8,640 / 3,703 |
+| Cross-Validation | 5-fold (training data only) |
 | Hyperparameter Tuning | GridSearchCV |
 | Selection Metric | Macro F1 |
 | Random State | 42 |
-
----
 
 ## 🏆 Machine Learning Results
 
@@ -115,42 +97,23 @@ Five classification algorithms were trained, tuned, and evaluated on the held-ou
 
 | Model | Accuracy | Precision | Recall | Macro F1 | ROC AUC | Top-3 Accuracy |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Naive Bayes | 41.56% | 43.37% | 46.92% | 40.45% | 89.46% | 86.58% |
+| Naive Bayes | 41.56% | 43.37% | **46.92%** | 40.45% | 89.46% | 86.58% |
 | Decision Tree | 42.61% | 40.34% | 37.95% | 37.77% | 88.68% | 87.69% |
 | Random Forest | 46.77% | 42.93% | 39.94% | 40.00% | 91.09% | 90.58% |
 | XGBoost | 47.50% | 44.11% | 42.58% | 42.17% | **91.90%** | 91.68% |
-| **🏆 SVM** | **47.80%** | **44.80%** | **42.94%** | **43.17%** | **91.32%** | **91.82%** |
+| **🏆 SVM** | **47.80%** | **44.80%** | 42.94% | **43.17%** | 91.32% | **91.82%** |
 
-*Precision, Recall, F1 and ROC AUC are macro-averaged.*
+*Precision, Recall, F1 and one-vs-rest ROC AUC are macro-averaged. Bold values indicate the highest score in each metric.*
 
 ![Model Performance](docs/images/model-performance.png)
 
-> 🏆 **Support Vector Machine (SVM)** was selected as the default model based on its highest cross-validation Macro F1 score.
+> 🏆 **SVM** was selected as the default model based on its highest cross-validation Macro F1 score.
 
-The system achieves **91.82% Top-3 Accuracy** on the synthetic test dataset, measuring how often the target crop appears among the three highest-ranked recommendations.
+Its **91.82% Top-3 Accuracy** measures how often the target crop appears among the three highest-ranked recommendations on the synthetic test dataset.
 
 📈 [Full Evaluation Results](results/) · 🧪 [Jupyter Notebooks](notebooks/)
 
 ---
-
-## 📁 Project Structure
-
-```text
-DeepHarvest/
-│
-├── 📂 data/             # Dataset & generation
-├── 📂 notebooks/        # Machine learning workflow
-├── 📂 models/           # Trained model pipelines
-├── 📂 results/          # Evaluation metrics & plots
-├── 📂 templates/        # HTML pages
-├── 📂 static/           # CSS, JavaScript & images
-├── 📂 docs/             # Documentation assets
-│
-├── 📄 app.py            # Flask application
-├── 📄 setup.ps1         # Environment setup
-├── 📄 requirements.txt  # Python dependencies
-└── 📄 README.md         # Project documentation
-```
 
 ## 🚀 Getting Started
 
@@ -179,7 +142,22 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
 
 > ⚡ The trained models are included in the repository. No retraining is required to run the application.
 
----
+## 📁 Project Structure
+
+```text
+DeepHarvest/
+├── data/             # Dataset & generation
+├── notebooks/        # Machine learning workflow
+├── models/           # Trained model pipelines
+├── results/          # Evaluation metrics & plots
+├── templates/        # HTML pages
+├── static/           # CSS, JavaScript & images
+├── docs/             # Documentation assets
+├── app.py            # Flask application
+├── setup.ps1         # Environment setup
+├── requirements.txt  # Python dependencies
+└── README.md         # Project documentation
+```
 
 ## 🛠️ Technology Stack
 
@@ -192,12 +170,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
 ![XGBoost](https://img.shields.io/badge/XGBoost-228B22?style=for-the-badge)
 ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
 
-**Web Development**
+**Web Development & Deployment**
 
 ![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Render](https://img.shields.io/badge/Render-000000?style=for-the-badge&logo=render&logoColor=white)
 
 ## ⚠️ Limitations
 
@@ -213,16 +192,14 @@ DeepHarvest is an educational machine learning project based on synthetic agricu
 | 👨‍💻 **Islam** | [@islamali8112006](https://github.com/islamali8112006) |
 | 👨‍💻 **Badri** | [@badrikh](https://github.com/badrikh) |
 
-
 ---
 
 ## 🌱 Help DeepHarvest Grow!
 
-Every great harvest begins with a small seed.
+Every great harvest begins with a small seed. If you enjoyed this project, plant a little seed of support by giving DeepHarvest a **⭐ Star** on GitHub!
 
-If you enjoyed this project, plant a little seed of support by giving DeepHarvest a **⭐ Star** on GitHub!
-
-[![Star DeepHarvest](https://img.shields.io/badge/⭐_Star-DeepHarvest-2E8B57?style=for-the-badge)](https://github.com/ahmadessawii06/DeepHarvest)
+[![Star DeepHarvest](https://img.shields.io/badge/Star-DeepHarvest-2E8B57?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ahmadessawii06/DeepHarvest)
 ![GitHub Stars](https://img.shields.io/github/stars/ahmadessawii06/DeepHarvest?style=for-the-badge&color=2E8B57&logo=github)
 
 🌱 **Plant an idea. Grow intelligence. Harvest the future.**
+
