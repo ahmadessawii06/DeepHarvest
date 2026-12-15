@@ -16,7 +16,7 @@
 
 🌐 **[Try DeepHarvest](https://deepharvest-2c98.onrender.com/)**
 
-| 🗂️ Records | 🌾 Crops | 🧩 Input Features | 🧠 ML Models | 📍 Governorates | 📓 Notebooks | 🎯 Test Top-3 |
+| 🗂️&nbsp;Records | 🌾&nbsp;Crops | 🧩&nbsp;Features | 🧠&nbsp;Models | 📍&nbsp;Regions | 📓&nbsp;Notebooks | 🎯&nbsp;Top-3 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **12,506** | **10** | **9** | **5** | **11** | **5** | **91.82%** |
 
