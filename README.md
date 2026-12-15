@@ -213,9 +213,6 @@ DeepHarvest is an educational machine learning project based on synthetic agricu
 | 👨‍💻 **Islam** | [@islamali8112006](https://github.com/islamali8112006) |
 | 👨‍💻 **Badri** | [@badrikh](https://github.com/badrikh) |
 
-🎓 **An-Najah National University**  
-📚 Machine Learning — Fall 2026  
-🇵🇸 Palestine
 
 ---
 
