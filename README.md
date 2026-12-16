@@ -195,9 +195,9 @@ DeepHarvest is an educational machine learning project based on synthetic agricu
 
 Found DeepHarvest useful? A ⭐ helps others discover it and tells us to keep building.
 
-- ⭐ [Star the repo](https://github.com/USERNAME/DeepHarvest)
-- 🐛 [Report a bug or suggest a feature](https://github.com/USERNAME/DeepHarvest/issues)
-- 🔧 [Open a pull request](https://github.com/USERNAME/DeepHarvest/pulls)
+- ⭐ [Star the repo](https://github.com/ahmadessawii06/DeepHarvest)
+- 🐛 [Report a bug or suggest a feature](https://github.com/ahmadessawii06/DeepHarvest/issues)
+- 🔧 [Open a pull request](https://github.com/ahmadessawii06/DeepHarvest/pulls)
 
 **Plant an idea. Grow intelligence. Harvest the future.**
 
