@@ -184,22 +184,20 @@ DeepHarvest is an educational machine learning project based on synthetic agricu
 
 ---
 
-## 👥 Meet the Team
+## 👥 Meet the Developers
 
-| Developer | GitHub |
-| --- | --- |
-| 👨‍💻 **Ahmad** | [@ahmadessawii06](https://github.com/ahmadessawii06) |
-| 👨‍💻 **Islam** | [@islamali8112006](https://github.com/islamali8112006) |
-| 👨‍💻 **Badri** | [@badrikh](https://github.com/badrikh) |
+![DeepHarvest Developers](docs/images/deepharvest-team.png)
 
 ---
 
-## 🌱 Help DeepHarvest Grow!
 
-Every great harvest begins with a small seed. If you enjoyed this project, plant a little seed of support by giving DeepHarvest a **⭐ Star** on GitHub!
+## 🌱 Help DeepHarvest Grow
 
-[![Star DeepHarvest](https://img.shields.io/badge/Star-DeepHarvest-2E8B57?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ahmadessawii06/DeepHarvest)
-![GitHub Stars](https://img.shields.io/github/stars/ahmadessawii06/DeepHarvest?style=for-the-badge&color=2E8B57&logo=github)
+Found DeepHarvest useful? A ⭐ helps others discover it and tells us to keep building.
 
-🌱 **Plant an idea. Grow intelligence. Harvest the future.**
+- ⭐ [Star the repo](https://github.com/USERNAME/DeepHarvest)
+- 🐛 [Report a bug or suggest a feature](https://github.com/USERNAME/DeepHarvest/issues)
+- 🔧 [Open a pull request](https://github.com/USERNAME/DeepHarvest/pulls)
+
+**Plant an idea. Grow intelligence. Harvest the future.**
 
