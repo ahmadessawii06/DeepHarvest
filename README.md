@@ -12,13 +12,13 @@
 
 **DeepHarvest** is an intelligent crop recommendation system designed around Palestinian farming conditions. Powered by machine learning, it analyzes land characteristics and recommends the three highest-ranked crops through a bilingual web application.
 
+> ⚠️ An educational project trained on **synthetic (rule-based) data**, not field measurements.
+
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Explore_DeepHarvest-2E8B57?style=for-the-badge&logo=render&logoColor=white)](https://deepharvest-2c98.onrender.com/)
 
-🌐 **[Try DeepHarvest](https://deepharvest-2c98.onrender.com/)**
-
-| 🗂️&nbsp;Records | 🌾&nbsp;Crops | 🧩&nbsp;Features | 🧠&nbsp;Models | 📍&nbsp;Regions | 📓&nbsp;Notebooks | 🎯&nbsp;Top-3 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **12,506** | **10** | **9** | **5** | **11** | **5** | **91.82%** |
+| 🗂️&nbsp;Records | 🌾&nbsp;Crops | 🧩&nbsp;Features | 🧠&nbsp;Models | 📍&nbsp;Regions | 📓&nbsp;Notebooks | ✅&nbsp;Accuracy | 🎯&nbsp;Top-3&nbsp;Accuracy |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **12,506** | **10** | **9** | **5** | **11** | **5** | **47.80%** | **91.82%** |
 
 ---
 
@@ -111,13 +111,17 @@ Five classification algorithms were trained, tuned, and evaluated on the held-ou
 
 Its **91.82% Top-3 Accuracy** measures how often the target crop appears among the three highest-ranked recommendations on the synthetic test dataset.
 
+### 🤔 Why Is Top-1 Accuracy Around 48%?
+
+Several crops can suit the same land conditions. The data generator picks the target label probabilistically among the near-best candidates rather than forcing a single answer, so similar inputs can have different labels. This is why DeepHarvest recommends three crops, and why both accuracy figures are reported.
+
 📈 [Full Evaluation Results](results/) · 🧪 [Jupyter Notebooks](notebooks/)
 
 ---
 
 ## 🚀 Getting Started
 
-**Requirements:** Windows · Python 3.12 · Git
+**Requirements:** Python 3.12 · Git
 
 ### 1️⃣ Clone the repository
 
@@ -128,14 +132,32 @@ cd DeepHarvest
 
 ### 2️⃣ Set up the environment
 
+**Windows**
+
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
 ```
 
+**Linux / macOS**
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+# macOS only, if XGBoost fails to load: brew install libomp
+```
+
 ### 3️⃣ Run the application
+
+**Windows**
 
 ```powershell
 .\.venv\Scripts\python.exe app.py
+```
+
+**Linux / macOS**
+
+```bash
+.venv/bin/python app.py
 ```
 
 🌐 Open **[localhost:5000](http://127.0.0.1:5000)**
@@ -161,22 +183,8 @@ DeepHarvest/
 
 ## 🛠️ Technology Stack
 
-**Machine Learning & Data Science**
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
-![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
-![XGBoost](https://img.shields.io/badge/XGBoost-228B22?style=for-the-badge)
-![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
-
-**Web Development & Deployment**
-
-![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Render](https://img.shields.io/badge/Render-000000?style=for-the-badge&logo=render&logoColor=white)
+- **Machine Learning & Data Science:** Python, Pandas, NumPy, Scikit-learn, XGBoost, Jupyter
+- **Web & Deployment:** Flask, HTML5, CSS3, JavaScript, Render
 
 ## ⚠️ Limitations
 
@@ -200,4 +208,3 @@ Found DeepHarvest useful? A ⭐ helps others discover it and tells us to keep bu
 - 🔧 [Open a pull request](https://github.com/ahmadessawii06/DeepHarvest/pulls)
 
 **Plant an idea. Grow intelligence. Harvest the future.**
-
