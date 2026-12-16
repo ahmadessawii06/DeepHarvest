@@ -23,18 +23,18 @@
 
 ## 📊 Dataset
 
-A custom rule-based synthetic agricultural dataset designed to simulate diverse farming conditions across the West Bank, Palestine. 🇵🇸
+A custom rule-based synthetic agricultural dataset designed to simulate diverse farming conditions across the West Bank, Palestine. 🍉
 
 | Attribute | Details |
 | --- | --- |
-| 📦 Dataset | DeepHarvest Dataset — V2 |
-| 🗂️ Records | 12,506 raw · 12,343 cleaned |
-| 📋 Columns | 15 — 9 features, 5 metadata, 1 target |
-| 📍 Coverage | 11 West Bank governorates |
-| 🧩 Features | Location, season, soil type, land type, water access, sunlight, drainage, previous crop, and farming type |
-| 🎯 Target | `Recommended_Crop` — 10 crop classes |
-| 🔬 Source | Custom synthetic data generation |
-| 🧠 Task | Multiclass classification |
+| 📦&nbsp;Dataset | DeepHarvest Dataset — V2 |
+| 🗂️&nbsp;Records | 12,506 raw · 12,343 cleaned |
+| 📋&nbsp;Columns | 15 — 9 features, 5 metadata, 1 target |
+| 📍&nbsp;Coverage | 11 West Bank governorates |
+| 🧩&nbsp;Features | Location, season, soil type, land type, water access, sunlight, drainage, previous crop, and farming type |
+| 🎯&nbsp;Target | `Recommended_Crop` — 10 crop classes |
+| 🔬&nbsp;Source | Custom synthetic data generation |
+| 🧠&nbsp;Task | Multiclass classification |
 
 📥 [Raw Dataset](data/raw/) · 🧹 [Processed Dataset](data/processed/) · 📖 [Data Dictionary](data/generation/data_dictionary.md) · ⚙️ [Dataset Generator](data/generation/)
 
@@ -65,19 +65,16 @@ A custom rule-based synthetic agricultural dataset designed to simulate diverse 
 
 ---
 
+
 ## ⚙️ How It Works
 
-### 🧠 Model Development
+### Model Development
 
-**📊 Dataset → 🔍 EDA → 🧹 Cleaning → 🧩 Preprocessing**
+The dataset is explored, cleaned, and preprocessed. Five models are then trained, tuned, and evaluated, and the final pipelines are saved.
 
-**🧠 Training & Tuning → 📈 Evaluation → 💾 Saved Models**
+### Crop Recommendation
 
-### 🌱 Crop Recommendation
-
-**👨‍🌾 Farmer Inputs → ⚙️ Flask API → 🧠 Saved Pipeline → 🥕 Top-3 Crops**
-
-Flask loads pre-trained pipelines to generate recommendations without retraining.
+The user enters the land conditions, the Flask API passes them to the selected saved pipeline, and the app returns the top three crops. No retraining is needed.
 
 ### 🔬 Training Strategy
 
