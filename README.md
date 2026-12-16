@@ -16,10 +16,9 @@
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Explore_DeepHarvest-2E8B57?style=for-the-badge&logo=render&logoColor=white)](https://deepharvest-2c98.onrender.com/)
 
-| 🗂️&nbsp;Records | 🌾&nbsp;Crops | 🧩&nbsp;Features | 🧠&nbsp;Models | 📍&nbsp;Regions | 📓&nbsp;Notebooks | ✅&nbsp;Accuracy | 🎯&nbsp;Top-3&nbsp;Accuracy |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **12,506** | **10** | **9** | **5** | **11** | **5** | **47.80%** | **91.82%** |
-
+| 🗂️&nbsp;Records | 🌾&nbsp;Crops | 🧩&nbsp;Features | 🧠&nbsp;Models | 📍&nbsp;Regions | ✅&nbsp;Accuracy | 🎯&nbsp;Top-3&nbsp;Accuracy |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **12,506** | **10** | **9** | **5** | **11** | **47.80%** | **91.82%** |
 ---
 
 ## 📊 Dataset
