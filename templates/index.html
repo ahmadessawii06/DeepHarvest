@@ -5,17 +5,25 @@
   {{ contours('hero-contours') }}
   <div class="container hero-grid">
     <div>
-      <span class="eyebrow badge">{{ icon('sprout', 17) }}{{ t('Smart agriculture, Palestine', 'زراعة ذكية، فلسطين') }}</span>
-      <h1>{{ t('Plant smarter.', 'ازرع بذكاء.') }}<br><span class="green">{{ t('Harvest better.', 'احصد بشكل أفضل.') }}</span></h1>
-      <p class="hero-description">{{ t('Discover crops that fit your land and growing conditions. A smarter starting point for West Bank farmers.', 'اكتشف المحاصيل التي تناسب أرضك وظروف زراعتك. نقطة بداية أذكى لمزارعي الضفة الغربية.') }}</p>
+      <span class="eyebrow badge">{{ icon('sprout', 17) }}{{ t('Smart agriculture, Palestine', 'زراعة ذكية، فلسطين')
+        }}</span>
+      <h1>{{ t('Plant smarter.', 'ازرع بذكاء.') }}<br><span class="green">{{ t('Harvest better.', 'احصد بشكل أفضل.')
+          }}</span></h1>
+      <p class="hero-description">{{ t('Discover crops that fit your land and growing conditions. A smarter starting
+        point for West Bank farmers.', 'اكتشف المحاصيل التي تناسب أرضك وظروف زراعتك. نقطة بداية أذكى لمزارعي الضفة
+        الغربية.') }}</p>
       <div class="actions hero-actions">
-        <a class="btn primary" href="{{ link('crop_finder') }}">{{ t('Find my crop', 'اكتشف محصولي') }} {{ icon('arrow', 18, 'directional') }}</a>
-        <a class="btn secondary" href="{{ link('dashboard') }}">{{ icon('bars', 17) }} {{ t('Explore models', 'استكشف النماذج') }}</a>
+        <a class="btn primary" href="{{ link('crop_finder') }}">{{ t('Find my crop', 'اكتشف محصولي') }} {{ icon('arrow',
+          18, 'directional') }}</a>
+        <a class="btn secondary" href="{{ link('dashboard') }}">{{ icon('bars', 17) }} {{ t('Explore models', 'استكشف
+          النماذج') }}</a>
       </div>
-      <p class="hero-note"><span>{{ icon('check', 13) }}</span>{{ t('Free educational tool, no account needed', 'نموذج تعليمي مجاني، بدون تسجيل حساب') }}</p>
+      <p class="hero-note"><span>{{ icon('check', 13) }}</span>{{ t('Free educational tool, no account needed', 'نموذج
+        تعليمي مجاني، بدون تسجيل حساب') }}</p>
     </div>
     <figure class="hero-image">
-      <img src="{{ url_for('static', filename='images/terraced-fields.webp') }}" fetchpriority="high" alt="{{ t('Illustrative view of green terraced farmland among West Bank hills', 'حقول خضراء مدرّجة بين تلال الضفة الغربية، صورة توضيحية') }}">
+      <img src="{{ url_for('static', filename='images/terraced-fields.webp') }}" fetchpriority="high"
+        alt="{{ t('Illustrative view of green terraced farmland among West Bank hills', 'حقول خضراء مدرّجة بين تلال الضفة الغربية، صورة توضيحية') }}">
       <figcaption>
         {{ tile('sprout') }}
         <div>
@@ -30,33 +38,45 @@
 <section class="stats" aria-label="{{ t('Project statistics', 'إحصاءات المشروع') }}">
   <dl class="container stats-grid">
     {% for value, label, glyph in [
-      ('12,506', t('Synthetic records', 'سجل اصطناعي'), 'layers'),
-      (crops|length, t('Supported crops', 'محاصيل مدعومة'), 'sprout'),
-      (model_names|length, t('Machine learning models', 'نماذج تعلم آلي'), 'grid'),
-      ('11', t('West Bank governorates', 'محافظة في الضفة'), 'pin')
+    ('12,506', t('Synthetic records', 'سجل اصطناعي'), 'layers'),
+    (crops|length, t('Supported crops', 'محاصيل مدعومة'), 'sprout'),
+    (model_names|length, t('Machine learning models', 'نماذج تعلم آلي'), 'grid'),
+    ('11', t('West Bank governorates', 'محافظة في الضفة'), 'pin')
     ] %}
-    <div>{{ icon(glyph, 20) }}<dt>{{ label }}</dt><dd dir="ltr">{{ value }}</dd></div>
+    <div>{{ icon(glyph, 20) }}<dt>{{ label }}</dt>
+      <dd dir="ltr">{{ value }}</dd>
+    </div>
     {% endfor %}
   </dl>
 </section>
 <section class="container home-section">
-  {{ section_title(t('01 / How it works', '٠١ / كيف يعمل'), t('From your land to your next harvest.', 'من أرضك إلى حصادك القادم.'), t('Three simple steps. No lab equipment needed.', 'ثلاث خطوات بسيطة. لا تحتاج إلى معدات مخبرية.'), true) }}
+  {{ section_title(t('01 / How it works', '٠١ / كيف يعمل'), t('From your land to your next harvest.', 'من أرضك إلى حصادك
+  القادم.'), t('Three simple steps. No lab equipment needed.', 'ثلاث خطوات بسيطة. لا تحتاج إلى معدات مخبرية.'), true) }}
   <div class="three-grid">
     {% for glyph, title, description in [
-      ('pin', t('Describe your land', 'صف أرضك'), t('Tell us about location, season, soil and farming conditions.', 'أخبرنا عن الموقع والموسم والتربة وظروف الزراعة.')),
-      ('scan', t('Analyze conditions', 'حلّل الظروف'), t('A saved machine learning model analyzes your nine inputs.', 'يحلل نموذج تعلم آلي محفوظ مدخلاتك التسعة.')),
-      ('sprout', t('Discover your crops', 'اكتشف محاصيلك'), t('Explore three ranked recommendations with short descriptions.', 'استكشف ثلاثة اقتراحات مرتبة مع وصف مختصر.'))
+    ('pin', t('Describe your land', 'صف أرضك'), t('Tell us about location, season, soil and farming conditions.',
+    'أخبرنا عن الموقع والموسم والتربة وظروف الزراعة.')),
+    ('scan', t('Analyze conditions', 'حلّل الظروف'), t('A saved machine learning model analyzes your nine inputs.',
+    'يحلل نموذج تعلم آلي محفوظ مدخلاتك التسعة.')),
+    ('sprout', t('Discover your crops', 'اكتشف محاصيلك'), t('Explore three ranked recommendations.', 'استكشف ثلاثة
+    اقتراحات مرتبة مع وصف مختصر.'))
     ] %}
-    <article class="panel how-card"><div class="card-top">{{ tile(glyph) }}<span class="number-tag">0{{ loop.index }}</span></div><h3>{{ title }}</h3><p>{{ description }}</p></article>
+    <article class="panel how-card">
+      <div class="card-top">{{ tile(glyph) }}<span class="number-tag">0{{ loop.index }}</span></div>
+      <h3>{{ title }}</h3>
+      <p>{{ description }}</p>
+    </article>
     {% endfor %}
   </div>
 </section>
 <section class="crop-section">
   <div class="container home-section">
-    {{ section_title(t('02 / Crops', '٠٢ / المحاصيل'), t('Ten familiar crops.', 'عشرة محاصيل مألوفة.'), t('Meet the crops supported by the current model.', 'تعرّف على المحاصيل التي يدعمها النموذج الحالي.')) }}
+    {{ section_title(t('02 / Crops', '٠٢ / المحاصيل'), t('Ten familiar crops.', 'عشرة محاصيل مألوفة.'), t('Meet the
+    crops supported by the current model.', 'تعرّف على المحاصيل التي يدعمها النموذج الحالي.')) }}
     <div class="crop-grid">
       {% for key, crop in crops.items() %}
-      <article class="crop-card">{{ crop_art(key) }}<h3>{{ t(crop[0], crop[1]) }}</h3></article>
+      <article class="crop-card">{{ crop_art(key) }}<h3>{{ t(crop[0], crop[1]) }}</h3>
+      </article>
       {% endfor %}
     </div>
   </div>
@@ -64,8 +84,11 @@
 <section class="container home-section">
   <div class="model-summary">
     <div>
-      {{ section_title(t('03 / Behind the model', '٠٣ / خلف النموذج'), t('Five models. A clear comparison.', 'خمسة نماذج. مقارنة واضحة.'), t('Explore cross-validation, test results and feature importance from synthetic-data experiments.', 'استكشف التحقق المتقاطع ونتائج الاختبار وأهمية الخصائص من تجارب البيانات الاصطناعية.')) }}
-      <a class="btn secondary" href="{{ link('dashboard') }}">{{ t('View model dashboard', 'عرض لوحة النماذج') }} {{ icon('diagonal', 16, 'directional') }}</a>
+      {{ section_title(t('03 / Behind the model', '٠٣ / خلف النموذج'), t('Five models. A clear comparison.', 'خمسة
+      نماذج. مقارنة واضحة.'), t('Explore cross-validation, test results and feature importance from synthetic-data
+      experiments.', 'استكشف التحقق المتقاطع ونتائج الاختبار وأهمية الخصائص من تجارب البيانات الاصطناعية.')) }}
+      <a class="btn secondary" href="{{ link('dashboard') }}">{{ t('View model dashboard', 'عرض لوحة النماذج') }} {{
+        icon('diagonal', 16, 'directional') }}</a>
     </div>
     <ul class="model-list">
       {% for model in model_names %}
@@ -80,7 +103,8 @@
     {{ tile('sprout') }}
     <h2>{{ t('Ready to plant smarter?', 'جاهز لتزرع بذكاء؟') }}</h2>
     <p>{{ t('Try crop selection in three steps.', 'جرّب اختيار المحصول في ثلاث خطوات.') }}</p>
-    <a class="btn primary" href="{{ link('crop_finder') }}">{{ t('Start your journey', 'ابدأ رحلتك') }} {{ icon('arrow', 17, 'directional') }}</a>
+    <a class="btn primary" href="{{ link('crop_finder') }}">{{ t('Start your journey', 'ابدأ رحلتك') }} {{ icon('arrow',
+      17, 'directional') }}</a>
   </div>
 </section>
 {% endblock %}
